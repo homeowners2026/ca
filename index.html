@@ -46,4 +46,513 @@
 
         // 联邦国会建筑与枫叶清爽水印背景
         const ParliamentWatermark = () => (
-            <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-80 h-56 text-blue-900 opacity-[0.045] pointer-events-none select-none
+            <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-80 h-56 text-blue-900 opacity-[0.045] pointer-events-none select-none">
+                {/* 联邦和平塔与议会大厦建筑轮廓 */}
+                <path d="M160 12L166 44H154L160 12Z" fill="currentColor"/>
+                <rect x="150" y="44" width="20" height="28" fill="currentColor"/>
+                <circle cx="160" cy="58" r="5" fill="white"/>
+                <rect x="145" y="72" width="30" height="128" fill="currentColor"/>
+                <path d="M60 125L95 102H145V200H60V125Z" fill="currentColor"/>
+                <path d="M260 125L225 102H175V200H260V125Z" fill="currentColor"/>
+                <rect x="30" y="145" width="30" height="55" fill="currentColor"/>
+                <rect x="260" y="145" width="30" height="55" fill="currentColor"/>
+                <line x1="16" y1="200" x2="304" y2="200" stroke="currentColor" strokeWidth="4"/>
+            </svg>
+        );
+
+        // 联邦众议院正式请愿 e-7421 官方详情与通知（英法双语）
+        const officialPetitionData = {
+            en: {
+                url: "https://www.ourcommons.ca/petitions/en/Petition/Details?Petition=e-7421",
+                badge: "PARLIAMENT OF CANADA • PRESENTED TO THE HOUSE OF COMMONS",
+                petitionNumber: "E-Petition e-7421 (Taxation)",
+                heading: "Presented to the House of Commons: Petition e-7421",
+                subheading: "Presented by MP Yvan Baker (Etobicoke Centre) on December 3, 2026 (Petition No. 451-01426)",
+                ctaBtn: "View Official Petition on Parliament of Canada Website",
+                stats: [
+                    { label: "Total Verified Signatures", value: "1,950 Signatures" },
+                    { label: "Presented to House", value: "December 3, 2026" },
+                    { label: "Sponsoring MP", value: "Yvan Baker (Etobicoke Centre)" },
+                    { label: "Gov. Response Deadline", value: "Within 45 Calendar Days" }
+                ],
+                noticeHeader: "Official House of Commons Notice — Presented in the House",
+                noticeTitle: "House of Commons Petitions",
+                noticeBody1: "This is to inform you that petition e-7421 on the petitions website of the House of Commons, which you have supported, has been presented in the House. A government response to the petition must be provided within 45 calendar days. You will be informed once a government response has been tabled in the House.",
+                noticeBody2: "Clerk of Petitions • Parliament of Canada (PMB-AED@parl.gc.ca)",
+                docSectionTitle: "Petition to the House of Commons — Full Official Text",
+                keywordsLabel: "Keywords: Goods and services tax • GST/HST New Housing Rebate • Home ownership",
+                whereasTitle: "Whereas:",
+                whereasList: [
+                    "The Harmonized Sales Tax (HST) on new housing is levied at the time of closing or delivery, not at the time a purchase agreement is signed;",
+                    "The Government of Canada has introduced new full 13% HST rebate measures for newly purchased pre-construction homes, while excluding earlier purchasers solely based on contract signing date;",
+                    "Many Canadians purchased pre-construction homes years ago for primary residence or family use, relying on the laws and policies in force at that time;",
+                    "Buyers closing in the same year are now subject to unequal tax treatment despite paying HST at the same point in time; and",
+                    "This distinction creates financial hardship, violates principles of tax neutrality and fairness, and undermines confidence in public policy."
+                ],
+                callUponTitle: "We, the undersigned, citizens and residents of Canada, call upon the Government of Canada to:",
+                callUponList: [
+                    "1. Amend the HST rebate framework so that eligibility is determined by the closing or delivery date, not the contract signing date; and",
+                    "2. Apply the HST rebate equally to all pre-construction homebuyers whose units close between 2024 and 2028, regardless of when their purchase agreements were signed."
+                ],
+                historyTitle: "Official Parliamentary History",
+                historyItems: [
+                    { date: "May 25, 2026, at 1:07 p.m. (EDT)", event: "Open for signature" },
+                    { date: "June 24, 2026, at 1:07 p.m. (EDT)", event: "Closed for signature (1,950 signatures)" },
+                    { date: "December 3, 2026", event: "Presented to the House of Commons by MP Yvan Baker (Petition No. 451-01426)" }
+                ]
+            },
+            fr: {
+                url: "https://www.noscommunes.ca/petitions/fr/Petition/Details?Petition=e-7421",
+                badge: "PARLEMENT DU CANADA • PRÉSENTÉE À LA CHAMBRE DES COMMUNES",
+                petitionNumber: "Pétition électronique e-7421 (Fiscalité)",
+                heading: "Présentée à la Chambre des communes : Pétition e-7421",
+                subheading: "Présentée par le député Yvan Baker (Etobicoke-Centre) le 3 décembre 2026 (Pétition n° 451-01426)",
+                ctaBtn: "Consulter la pétition officielle sur le site du Parlement du Canada",
+                stats: [
+                    { label: "Signatures vérifiées", value: "1 950 signatures" },
+                    { label: "Présentée à la Chambre", value: "3 décembre 2026" },
+                    { label: "Député parrain", value: "Yvan Baker (Etobicoke-Centre)" },
+                    { label: "Délai de réponse du gouv.", value: "Dans les 45 jours civils" }
+                ],
+                noticeHeader: "Avis officiel de la Chambre des communes — Présentation en Chambre",
+                noticeTitle: "Pétitions de la Chambre des communes",
+                noticeBody1: "Le présent message vise à vous informer de la présentation à la Chambre des communes de la pétition e-7421 à l'aide du site Web des pétitions de la Chambre, que vous avez appuyée. Le gouvernement doit fournir une réponse à la pétition dans les 45 jours civils qui suivent. Un avis vous sera transmis lorsque le gouvernement aura déposé une réponse en Chambre.",
+                noticeBody2: "Greffier des pétitions • Parlement du Canada (PMB-AED@parl.gc.ca)",
+                docSectionTitle: "Pétition à la Chambre des communes — Texte officiel intégral",
+                keywordsLabel: "Mots-clés : Taxe sur les produits et services • Remboursement de la TPS/TVH pour habitations neuves • Accès à la propriété",
+                whereasTitle: "Attendu que :",
+                whereasList: [
+                    "La taxe de vente harmonisée (TVH) sur les habitations neuves est perçue au moment de la clôture ou de la livraison, et non au moment de la signature du contrat d'achat ;",
+                    "Le gouvernement du Canada a instauré de nouvelles mesures de remboursement intégral de la TVH de 13 % pour les habitations neuves sur plan récemment achetées, tout en excluant les acheteurs antérieurs uniquement en fonction de la date de signature du contrat ;",
+                    "De nombreux Canadiens ont acheté des habitations sur plan il y a plusieurs années comme résidence principale ou familiale, en se fondant sur les lois et politiques alors en vigueur ;",
+                    "Les acheteurs qui concluent leur transaction la même année font désormais l'objet d'un traitement fiscal inégal bien qu'ils paient la TVH au même moment ; et",
+                    "Cette distinction entraîne des difficultés financières, viole les principes de neutralité et d'équité fiscales et mine la confiance envers les politiques publiques."
+                ],
+                callUponTitle: "Nous, soussignés, citoyens et résidents du Canada, prions le gouvernement du Canada de :",
+                callUponList: [
+                    "1. Modifier le cadre de remboursement de la TVH afin que l'admissibilité soit déterminée par la date de clôture ou de livraison, et non par la date de signature du contrat ; et",
+                    "2. Appliquer le remboursement de la TVH de manière égale à tous les acheteurs d'habitations sur plan dont la clôture a lieu entre 2024 et 2028, quelle que soit la date de signature de leur contrat d'achat."
+                ],
+                historyTitle: "Historique parlementaire officiel",
+                historyItems: [
+                    { date: "25 mai 2026, à 13 h 07 (HAE)", event: "Ouverte aux signatures" },
+                    { date: "24 juin 2026, à 13 h 07 (HAE)", event: "Fermée aux signatures (1 950 signatures)" },
+                    { date: "3 décembre 2026", event: "Présentée à la Chambre des communes par le député Yvan Baker (Pétition n° 451-01426)" }
+                ]
+            }
+        };
+
+        const translations = {
+            en: {
+                title: "Ontario Homeowners For HST Fairness",
+                nav0: "Official Petition e-7421", nav1: "Petition Activities", nav2: "Survey Data", nav3: "Interactive Wall",
+                heroTitle: "If you are a homeowner closing between 2024-2028...",
+                heroText: "Suffering from the aftermath of pandemic inflation and high housing prices; facing significant price drops, inability to pay high down payments or secure loans, and heavy tax burdens. If you face lawsuits from developers due to closing failures—join us and make your voice heard.",
+                contactInfo: "Contact: homeowners2026@hotmail.com",
+                rallyTitle: "Rally Notifications",
+                donationTitle: "Why Donate?",
+                donationReason: "Your contributions will be strictly used for organizing rallies, printing promotional materials (banners, flyers), legal consulting fees, and maintaining our advocacy platforms to fight for tax fairness for all affected homeowners.",
+                surveySubtitle: "Your data is our strongest voice for advocacy. Please take the survey.",
+                surveyBtn: "Take the Impact Survey",
+                hstTitle: "New Home HST Enhanced Rebate Comparison",
+                hstSubtitle: "Federal vs. Ontario Enhanced HST Rebate Programs",
+                fedHeader: "Federal | Bill C-4",
+                ontHeader: "Ontario | Budget 2026",
+                viewPhotos: "View Photos Gallery", relatedDocs: "Related Documents",
+                tab1: "Features", tab2: "Dates", tab3: "Analysis"
+            },
+            fr: {
+                title: "Propriétaires de l'Ontario pour l'équité de la TVH",
+                nav0: "Pétition officielle e-7421", nav1: "Activités", nav2: "Données d'enquête", nav3: "Mur interactif",
+                heroTitle: "Si vous êtes un propriétaire fermant entre 2024 et 2028...",
+                heroText: "Souffrant des conséquences de l'inflation pandémique et des prix élevés du logement ; confronté à des baisses de prix significatives, à l'incapacité de payer des acomptes élevés ou d'obtenir des prêts. Si vous faites face à des poursuites de promoteurs en raison d'échecs de clôture, rejoignez nos rangs.",
+                contactInfo: "Contact : homeowners2026@hotmail.com",
+                rallyTitle: "Avis de manifestation",
+                donationTitle: "Pourquoi donner ?",
+                donationReason: "Vos contributions seront strictement utilisées pour l'organisation de rassemblements, l'impression de matériel promotionnel et les frais de plaidoyer pour l'équité fiscale.",
+                surveySubtitle: "Vos données sont notre plus grande force pour défendre nos droits. Veuillez répondre à l'enquête.",
+                surveyBtn: "Répondre à l'enquête",
+                hstTitle: "Comparaison des remboursements TVH améliorés pour habitations neuves",
+                hstSubtitle: "Programmes fédéral et ontarien de remise améliorée de la TVH / TPS",
+                fedHeader: "Fédéral | Projet de loi C-4",
+                ontHeader: "Ontario | Budget 2026",
+                viewPhotos: "Galerie Photos", relatedDocs: "Documents connexes",
+                tab1: "Caractéristiques", tab2: "Dates", tab3: "Analyse"
+            }
+        };
+
+        const hstData = {
+            en: {
+                features: [
+                    { label: "Tax Portion", fed: "5% Federal GST Portion", ont: "Full 13% HST (8% Prov. + 5% Fed.)", icon: "shield" },
+                    { label: "Max Rebate", fed: "$50,000", ont: "Approx. $130,000", icon: "dollar" },
+                    { label: "Full Rebate Ceiling", fed: "$1,000,000", ont: "$1,000,000", icon: "dollar" },
+                    { label: "Property Types", fed: "First-time Home Buyers (Primary Res.)", ont: "Primary Res. & Rental Properties", icon: "users" }
+                ],
+                dates: [
+                    { label: "Signing Date (APS)", fed: "2025/03/20 - 2030/12/31", ont: "2026/04/01 - 2027/03/31", icon: "calendar" },
+                    { label: "Completion Deadline", fed: "On or before 2035/12/31", ont: "On or before 2031/12/31", icon: "calendar" },
+                    { label: "Eligibility Moment", fed: "Ownership Transfer", ont: "APS Signing Date", icon: "arrow" }
+                ],
+                analysis: [
+                    { title: "Legal Inconsistency", desc: "CRA determines eligibility based on later ownership transfer, while Ontario uses earlier APS signing date, creating administrative contradictions on the same transaction.", icon: "alert" },
+                    { title: "The Equity Gap", desc: "Buyers who signed at peak prices in 2021-2022 and close between 2024-2028 are excluded due to date cutoffs, facing severe financial disadvantage.", icon: "alert" },
+                    { title: "Builder-Delay Trap", desc: "Strict completion deadlines mean if a builder delays construction, buyers risk losing eligibility for up to $130,000 in tax relief.", icon: "alert" }
+                ]
+            },
+            fr: {
+                features: [
+                    { label: "Partie de taxe", fed: "Partie fédérale de la TPS de 5 %", ont: "TVH complète de 13 % (8 % prov. + 5 % féd.)", icon: "shield" },
+                    { label: "Remboursement maximal", fed: "50 000 $", ont: "Environ 130 000 $", icon: "dollar" },
+                    { label: "Plafond de remise complète", fed: "1 000 000 $", ont: "1 000 000 $", icon: "dollar" },
+                    { label: "Types de propriétés", fed: "Premiers acheteurs (résidence principale)", ont: "Résidence principale et propriétés locatives", icon: "users" }
+                ],
+                dates: [
+                    { label: "Date de signature (CAV)", fed: "2025/03/20 - 2030/12/31", ont: "2026/04/01 - 2027/03/31", icon: "calendar" },
+                    { label: "Date limite d'achèvement", fed: "Au plus tard le 2035/12/31", ont: "Au plus tard le 2031/12/31", icon: "calendar" },
+                    { label: "Moment d'admissibilité", fed: "Transfert de propriété", ont: "Date de signature du CAV", icon: "arrow" }
+                ],
+                analysis: [
+                    { title: "Incohérence juridique", desc: "L'ARC évalue l'admissibilité au moment du transfert de propriété, tandis que l'Ontario se base sur la date de signature du contrat, créant des contradictions pour une même transaction.", icon: "alert" },
+                    { title: "Écart d'équité", desc: "Les acheteurs ayant signé à des prix élevés en 2021-2022 et concluant entre 2024 et 2028 sont exclus en raison des dates limites, subissant un désavantage financier majeur.", icon: "alert" },
+                    { title: "Piège des retards de construction", desc: "Des dates limites d'achèvement strictes signifient qu'en cas de retard du constructeur, les acheteurs risquent de perdre jusqu'à 130 000 $ d'allègement fiscal.", icon: "alert" }
+                ]
+            }
+        };
+
+        const App = () => {
+            const [lang, setLang] = useState('en');
+            const [activeSection, setActiveSection] = useState('official');
+            const [hstTab, setHstTab] = useState('features');
+            const t = translations[lang] || translations['en'];
+            const pet = officialPetitionData[lang] || officialPetitionData['en'];
+            const currentHst = hstData[lang] || hstData['en'];
+
+            const langNames = { en: "English", fr: "Français" };
+
+            return (
+                <div className="min-h-screen flex flex-col">
+                    {/* --- Header --- */}
+                    <header className="bg-white border-b sticky top-0 z-50 shadow-sm">
+                        <div className="max-w-7xl mx-auto px-4 h-24 flex items-center justify-between">
+                            <h1 className="text-xl md:text-2xl font-black text-blue-900 leading-none">{t.title}</h1>
+                            <div className="flex items-center gap-4">
+                                <div className="hidden lg:block text-right border-r px-4">
+                                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Official Website</p>
+                                    <a href="https://ontariohstfairness.ca/" target="_blank" className="text-sm font-bold text-blue-700 hover:underline">ontariohstfairness.ca</a>
+                                </div>
+                                <div className="flex bg-slate-100 p-1 rounded-full border border-slate-200">
+                                    {['en', 'fr'].map((l) => (
+                                        <button key={l} onClick={() => setLang(l)} className={`px-4 py-1.5 rounded-full text-xs font-black transition-all ${lang === l ? 'bg-red-600 text-white shadow-md' : 'text-slate-500 hover:text-blue-700'}`}>{langNames[l]}</button>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* --- Nav（第 1 个最显眼模块：Official Petition e-7421） --- */}
+                    <nav className="bg-slate-50 border-b sticky top-24 z-40">
+                        <div className="max-w-7xl mx-auto px-4 flex justify-center overflow-x-auto no-scrollbar">
+                            {[
+                                { id: 'official', label: t.nav0, icon: 'landmark' },
+                                { id: 'petition', label: t.nav1, icon: 'users' },
+                                { id: 'data', label: t.nav2, icon: 'file' },
+                                { id: 'wall', label: t.nav3, icon: 'message' }
+                            ].map((item) => (
+                                <button key={item.id} onClick={() => setActiveSection(item.id)} className={`flex items-center gap-2 px-7 py-5 font-black transition-all whitespace-nowrap border-b-4 ${activeSection === item.id ? 'border-red-600 text-red-600 bg-white' : 'border-transparent text-slate-500 hover:bg-slate-100'}`}>
+                                    <Icon name={item.icon} />
+                                    {item.label}
+                                </button>
+                            ))}
+                        </div>
+                    </nav>
+
+                    <main className="max-w-7xl mx-auto px-4 py-10 flex-grow w-full">
+                        {/* --- 模块 1：联邦国会正式请愿 e-7421（清爽浅蓝联邦国会水印风格） --- */}
+                        {activeSection === 'official' && (
+                            <div className="space-y-12">
+                                {/* 顶部清爽联邦横幅：浅冰蓝渐变 + 国会大厦淡水印 + 顶部红线点缀 */}
+                                <div className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-blue-50/70 to-white border border-blue-200/80 border-t-[6px] border-t-red-600 text-slate-900 p-8 md:p-14 rounded-[3rem] shadow-sm space-y-8">
+                                    {/* 右侧淡雅加拿大国会大厦水印 */}
+                                    <div className="absolute -bottom-2 right-4 hidden md:block">
+                                        <ParliamentWatermark />
+                                    </div>
+
+                                    <div className="relative z-10 text-center space-y-5">
+                                        <span className="inline-flex items-center gap-2 bg-white border border-blue-200 text-blue-900 px-5 py-2 rounded-full text-xs font-black tracking-[0.2em] uppercase shadow-2xs">
+                                            <span className="text-red-600"><Icon name="landmark" /></span> {pet.badge}
+                                        </span>
+                                        <h2 className="text-3xl md:text-5xl font-black text-blue-950 leading-tight max-w-4xl mx-auto">
+                                            {pet.heading}
+                                        </h2>
+                                        <p className="text-base md:text-xl text-slate-600 font-bold max-w-4xl mx-auto leading-relaxed">
+                                            {pet.subheading}
+                                        </p>
+                                        <div className="pt-2 flex flex-col items-center gap-3">
+                                            <a
+                                                href={pet.url}
+                                                target="_blank"
+                                                className="inline-flex items-center gap-3 bg-blue-900 text-white px-8 md:px-12 py-4.5 rounded-full font-black text-lg md:text-xl hover:bg-blue-800 transition-all shadow-md"
+                                            >
+                                                <Icon name="external" />
+                                                {pet.ctaBtn}
+                                            </a>
+                                            <a
+                                                href={pet.url}
+                                                target="_blank"
+                                                className="text-xs md:text-sm text-blue-700 hover:text-blue-900 underline break-all font-semibold"
+                                            >
+                                                {pet.url}
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    {/* 4 个清爽白底数据卡片 */}
+                                    <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+                                        {pet.stats.map((st, i) => (
+                                            <div key={i} className="bg-white/90 backdrop-blur-xs border border-blue-100 rounded-2xl p-5 text-center shadow-2xs">
+                                                <p className="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1">{st.label}</p>
+                                                <p className="text-lg md:text-xl font-black text-blue-950">{st.value}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* 联邦众议院正式呈交邮件通知卡片 */}
+                                <div className="max-w-5xl mx-auto bg-slate-50/90 border border-slate-200 border-l-[6px] border-l-blue-800 rounded-[2.5rem] p-8 md:p-10 shadow-xs space-y-4">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-4">
+                                        <div className="flex items-center gap-2.5 text-blue-900 font-black text-sm uppercase tracking-wider">
+                                            <Icon name="mail" />
+                                            <span>{pet.noticeHeader}</span>
+                                        </div>
+                                        <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-black px-3.5 py-1 rounded-full flex items-center gap-1.5">
+                                            <Icon name="check" /> Presented • Dec 3, 2026
+                                        </span>
+                                    </div>
+                                    <h3 className="text-2xl font-black text-slate-900">{pet.noticeTitle}</h3>
+                                    <p className="text-lg text-slate-700 leading-relaxed font-semibold">
+                                        {pet.noticeBody1}
+                                    </p>
+                                    <p className="text-sm text-slate-500 font-bold pt-1">
+                                        {pet.noticeBody2}
+                                    </p>
+                                </div>
+
+                                {/* 请愿书官方完整版面 */}
+                                <div className="max-w-5xl mx-auto bg-white border border-slate-200 rounded-[3rem] p-8 md:p-14 shadow-sm space-y-8">
+                                    <div className="border-b border-slate-100 pb-6 space-y-2">
+                                        <div className="flex flex-wrap items-center justify-between gap-3">
+                                            <span className="text-xs font-black text-blue-800 uppercase tracking-[0.2em]">
+                                                {pet.petitionNumber}
+                                            </span>
+                                            <a
+                                                href={pet.url}
+                                                target="_blank"
+                                                className="text-sm font-black text-blue-700 hover:underline inline-flex items-center gap-1.5"
+                                            >
+                                                <Icon name="external" /> ourcommons.ca
+                                            </a>
+                                        </div>
+                                        <h3 className="text-2xl md:text-4xl font-black text-blue-950">
+                                            {pet.docSectionTitle}
+                                        </h3>
+                                        <p className="text-xs md:text-sm font-bold text-slate-500">
+                                            {pet.keywordsLabel}
+                                        </p>
+                                    </div>
+
+                                    {/* Whereas 条款 */}
+                                    <div className="space-y-4">
+                                        <h4 className="text-xl font-black text-slate-900">{pet.whereasTitle}</h4>
+                                        <ul className="space-y-3">
+                                            {pet.whereasList.map((clause, idx) => (
+                                                <li key={idx} className="flex gap-3 bg-slate-50/80 p-5 rounded-2xl border border-slate-100 text-base md:text-lg text-slate-800 leading-relaxed font-medium">
+                                                    <span className="text-blue-700 font-black">•</span>
+                                                    <span>{clause}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    {/* Call upon the Government of Canada 核心诉求 */}
+                                    <div className="bg-blue-50/60 border border-blue-200 rounded-[2rem] p-6 md:p-8 space-y-4">
+                                        <h4 className="text-xl font-black text-blue-950">{pet.callUponTitle}</h4>
+                                        <div className="space-y-3">
+                                            {pet.callUponList.map((req, idx) => (
+                                                <p key={idx} className="bg-white p-5 rounded-2xl border border-blue-100 text-base md:text-lg font-bold text-slate-900 leading-relaxed shadow-2xs">
+                                                    {req}
+                                                </p>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    {/* 议会时间线 */}
+                                    <div className="pt-4 border-t border-slate-100 space-y-4">
+                                        <h4 className="text-lg font-black text-slate-900 flex items-center gap-2">
+                                            <Icon name="calendar" /> {pet.historyTitle}
+                                        </h4>
+                                        <div className="grid md:grid-cols-3 gap-4">
+                                            {pet.historyItems.map((h, idx) => (
+                                                <div key={idx} className="bg-slate-50 p-5 rounded-2xl border border-slate-200/80">
+                                                    <p className="text-xs font-black text-blue-800 uppercase mb-1">{h.date}</p>
+                                                    <p className="text-sm font-bold text-slate-800">{h.event}</p>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* --- 模块 2：请愿活动与 HST 对比 --- */}
+                        {activeSection === 'petition' && (
+                            <div className="space-y-16">
+                                <div className="max-w-4xl mx-auto bg-blue-50 p-8 md:p-14 rounded-[3rem] border border-blue-100 shadow-sm text-center relative overflow-hidden">
+                                    <div className="absolute top-0 left-0 w-32 h-32 bg-red-600/5 rounded-full -translate-y-1/2 -translate-x-1/2"></div>
+                                    <h2 className="text-3xl md:text-5xl font-black text-blue-900 mb-8 leading-tight relative z-10">{t.heroTitle}</h2>
+                                    <p className="text-xl text-slate-700 leading-relaxed font-bold mb-8 relative z-10">{t.heroText}</p>
+                                    <div className="p-4 bg-white/80 border border-blue-200 rounded-2xl inline-block shadow-sm relative z-10">
+                                        <p className="font-black text-blue-900 flex items-center justify-center gap-2"><Icon name="mail" /> {t.contactInfo}</p>
+                                    </div>
+                                </div>
+
+                                <div className="space-y-10">
+                                    <h3 className="text-4xl font-black text-center text-slate-900 flex flex-col items-center gap-2">
+                                        <div className="flex items-center gap-3"><Icon name="calendar" /> {t.rallyTitle}</div>
+                                        <span className="text-sm text-slate-400 font-bold uppercase tracking-[0.3em]">Join the movement</span>
+                                    </h3>
+                                    <div className="grid md:grid-cols-2 gap-8">
+                                        <div className="bg-white border-2 border-slate-100 p-8 rounded-[3rem] shadow-sm hover:border-blue-200 transition-all">
+                                            <h4 className="text-2xl font-black text-blue-900 mb-6">1. First Rally</h4>
+                                            <p className="text-lg font-bold mb-3 flex gap-2 items-start"><Icon name="calendar" /> Sunday, May 10, 2026 | 1PM – 3PM</p>
+                                            <p className="text-lg font-bold mb-8 flex gap-2 items-start"><Icon name="pin" /> Nathan Phillips Square, Toronto</p>
+                                            <a href="https://drive.google.com/drive/folders/1CdcTKs7x5W6K8_Cyv0Cj98GrlXOu010y?usp=sharing" target="_blank" className="flex items-center justify-center gap-2 w-full py-5 bg-slate-900 text-white rounded-[1.5rem] font-black hover:bg-blue-700 transition-all">{t.viewPhotos}</a>
+                                        </div>
+                                        <div className="bg-white border-2 border-red-100 p-8 rounded-[3rem] shadow-sm hover:border-red-300 transition-all">
+                                            <h4 className="text-2xl font-black text-red-600 mb-6">2. Major Protest</h4>
+                                            <p className="text-lg font-bold mb-3 flex gap-2 items-start"><Icon name="calendar" /> Friday, May 22, 2026 | 10AM – 12PM</p>
+                                            <p className="text-lg font-bold mb-8 flex gap-2 items-start"><Icon name="pin" /> Queen's Park, Toronto</p>
+                                            <a href="https://drive.google.com/drive/folders/1CdcTKs7x5W6K8_Cyv0Cj98GrlXOu010y?usp=sharing" target="_blank" className="flex items-center justify-center gap-2 w-full py-5 bg-red-600 text-white rounded-[1.5rem] font-black hover:bg-red-700 transition-all shadow-xl shadow-red-100">{t.viewPhotos}</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                                    <a href="https://forms.gle/PQgYgDUbb5f8zc2T7" target="_blank" className="group bg-blue-700 p-10 rounded-[2.5rem] text-white flex flex-col items-center text-center hover:scale-[1.05] transition-all shadow-xl border-b-[12px] border-blue-900">
+                                        <Icon name="shield" /> <h5 className="font-black text-xl mt-4">Impact Survey</h5>
+                                    </a>
+                                    <a href="https://drive.google.com/drive/folders/1CdcTKs7x5W6K8_Cyv0Cj98GrlXOu010y?usp=sharing" target="_blank" className="group bg-red-600 p-10 rounded-[2.5rem] text-white flex flex-col items-center text-center hover:scale-[1.05] transition-all shadow-xl border-b-[12px] border-red-800">
+                                        <Icon name="camera" /> <h5 className="font-black text-xl mt-4">Event Photos</h5>
+                                    </a>
+                                    <a href="https://drive.google.com/drive/folders/1eOkJtiyvP53vOu9x4ixlZ75jdHTu3lKD?usp=sharing" target="_blank" className="group bg-slate-800 p-10 rounded-[2.5rem] text-white flex flex-col items-center text-center hover:scale-[1.05] transition-all shadow-xl border-b-[12px] border-slate-950">
+                                        <Icon name="file" /> <h5 className="font-black text-xl mt-4">{t.relatedDocs}</h5>
+                                    </a>
+                                    <div className="group bg-emerald-600 p-10 rounded-[2.5rem] text-white flex flex-col items-center text-center hover:scale-[1.05] transition-all shadow-xl border-b-[12px] border-emerald-800">
+                                        <Icon name="dollar" /> <h5 className="font-black text-xl mt-4">Donation</h5>
+                                    </div>
+                                </div>
+
+                                <div className="bg-white p-12 rounded-[4rem] border-4 border-emerald-50 shadow-sm text-center max-w-4xl mx-auto space-y-8">
+                                    <div className="inline-flex bg-red-50 text-red-600 p-6 rounded-full"><Icon name="heart" /></div>
+                                    <h3 className="text-4xl font-black text-slate-900">{t.donationTitle}</h3>
+                                    <p className="text-xl text-slate-600 font-bold max-w-2xl mx-auto">{t.donationReason}</p>
+                                    <div className="bg-slate-900 text-white p-8 rounded-[2rem] shadow-2xl inline-block">
+                                        <p className="text-3xl font-black text-emerald-400 tracking-tighter">homeowners2026@hotmail.com</p>
+                                    </div>
+                                </div>
+
+                                {/* --- HST Full Comparison --- */}
+                                <div className="bg-slate-50 p-8 md:p-14 rounded-[4rem] border border-slate-200">
+                                    <h1 className="text-4xl font-black text-slate-900 mb-4 text-center leading-tight">{t.hstTitle}</h1>
+                                    <p className="text-slate-500 font-bold uppercase tracking-widest text-center mb-12 text-sm">{t.hstSubtitle}</p>
+                                    
+                                    <div className="flex flex-wrap justify-center gap-3 mb-12 bg-white p-2.5 rounded-[2rem] shadow-sm w-fit mx-auto border border-slate-200">
+                                        <button onClick={() => setHstTab('features')} className={`px-8 py-4 rounded-[1.5rem] font-black transition-all ${hstTab === 'features' ? 'bg-blue-600 text-white shadow-lg' : 'text-slate-600 hover:bg-slate-50'}`}>{t.tab1}</button>
+                                        <button onClick={() => setHstTab('dates')} className={`px-8 py-4 rounded-[1.5rem] font-black transition-all ${hstTab === 'dates' ? 'bg-blue-600 text-white shadow-lg' : 'text-slate-600 hover:bg-slate-50'}`}>{t.tab2}</button>
+                                        <button onClick={() => setHstTab('analysis')} className={`px-8 py-4 rounded-[1.5rem] font-black transition-all ${hstTab === 'analysis' ? 'bg-blue-600 text-white shadow-lg' : 'text-slate-600 hover:bg-slate-50'}`}>{t.tab3}</button>
+                                    </div>
+
+                                    {hstTab !== 'analysis' ? (
+                                        <div className="grid md:grid-cols-2 gap-10">
+                                            {['fed', 'ont'].map(col => (
+                                                <div key={col} className="space-y-6">
+                                                    <h2 className={`text-xl font-black text-center py-6 rounded-[2rem] border-b-8 uppercase ${col === 'fed' ? 'bg-blue-50 text-blue-800 border-blue-200' : 'bg-red-50 text-red-800 border-red-200'}`}>
+                                                        {col === 'fed' ? t.fedHeader : t.ontHeader}
+                                                    </h2>
+                                                    {currentHst[hstTab].map((item, idx) => (
+                                                        <div key={idx} className="bg-white p-7 rounded-[2rem] border border-slate-100 shadow-sm transition-all">
+                                                            <div className="flex items-center gap-2 text-[10px] font-black text-slate-400 mb-2 uppercase tracking-widest">
+                                                                <Icon name={item.icon} />
+                                                                <span>{item.label}</span>
+                                                            </div>
+                                                            <div className="text-slate-900 font-black text-lg leading-snug">{col === 'fed' ? item.fed : item.ont}</div>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <div className="max-w-4xl mx-auto space-y-8">
+                                            {currentHst.analysis.map((item, idx) => (
+                                                <div key={idx} className="bg-white p-10 rounded-[3rem] border-l-[12px] border-red-500 shadow-lg flex gap-6 items-start">
+                                                    <div className="text-red-500 pt-1"><Icon name="alert" /></div>
+                                                    <div>
+                                                        <h3 className="text-2xl font-black text-slate-900 mb-4">{item.title}</h3>
+                                                        <p className="text-xl text-slate-700 font-bold leading-relaxed">{item.desc}</p>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* --- 模块 3：问卷调查数据 --- */}
+                        {activeSection === 'data' && (
+                            <div className="space-y-12">
+                                <div className="bg-blue-900 text-white p-12 md:p-20 rounded-[4rem] text-center shadow-2xl relative overflow-hidden">
+                                    <h2 className="text-4xl md:text-5xl font-black mb-6">Impact Survey 2026.04</h2>
+                                    <p className="text-blue-100 text-2xl font-bold mb-10">{t.surveySubtitle}</p>
+                                    <div className="flex flex-wrap justify-center gap-4">
+                                        <a href="https://forms.gle/PQgYgDUbb5f8zc2T7" target="_blank" className="bg-red-600 text-white px-12 py-5 rounded-full font-black text-xl hover:bg-red-700 transition-all shadow-2xl inline-flex items-center gap-2"><Icon name="shield" /> {t.surveyBtn}</a>
+                                        <a href="https://drive.google.com/file/d/1E3UnWWJ39v3yGcB_yyM8cZ_sh7VL7EGj/view?usp=drive_link" target="_blank" className="bg-white text-blue-950 px-8 py-5 rounded-full font-black text-lg hover:bg-blue-50 transition-all shadow-lg inline-flex items-center gap-2"><Icon name="external" /> Full-Screen PDF (1:1)</a>
+                                    </div>
+                                </div>
+                                <div className="max-w-7xl mx-auto h-[950px] sm:h-[1100px] lg:h-[1250px] bg-slate-100 rounded-[3rem] p-3 md:p-6 shadow-2xl">
+                                    <iframe src="https://drive.google.com/file/d/1E3UnWWJ39v3yGcB_yyM8cZ_sh7VL7EGj/preview" className="w-full h-full rounded-[2.2rem] bg-white"></iframe>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* --- 模块 4：留言墙互动 --- */}
+                        {activeSection === 'wall' && (
+                            <div className="space-y-10">
+                                <div className="text-center max-w-3xl mx-auto">
+                                    <h2 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight">Interactive Wall</h2>
+                                    <p className="text-slate-400 font-black uppercase tracking-[0.5em] text-sm">Share your voice</p>
+                                </div>
+                                <div className="bg-white rounded-[4rem] overflow-hidden border-[16px] border-slate-50 shadow-2xl relative">
+                                    <iframe src="https://padlet.com/embed/fpcaqiui3xutwmct" frameBorder="0" style={{width:'100%', height:'800px', display:'block'}}></iframe>
+                                </div>
+                            </div>
+                        )}
+                    </main>
+
+                    <footer className="bg-slate-900 text-slate-500 py-20 border-t-[12px] border-red-600 text-center">
+                        <p className="text-white font-black tracking-[0.3em] uppercase text-2xl mb-4">Ontario Homeowners For HST Fairness</p>
+                        <p className="text-lg font-bold max-w-2xl mx-auto leading-relaxed text-slate-400">Protecting the rights of homeowners closing between 2024-2028.</p>
+                        <div className="pt-12 flex justify-center gap-12 text-xs font-black tracking-[0.3em] text-slate-600 uppercase">
+                            <span className="hover:text-red-500 cursor-pointer transition-colors">Privacy Policy</span>
+                            <span>© 2024-2026 OHHF CAMPAIGN</span>
+                        </div>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
